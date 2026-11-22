@@ -1,9 +1,20 @@
 from pathlib import Path
 import time
 import cv2
+import argparse
 
 # Save images beside this script.
-data_dir = Path(__file__).resolve().parent / "data" / "train"
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "--split", choices=["train", "test"], default="train"
+)
+parser.add_argument("--target", type=int, default=50)
+args = parser.parse_args()
+
+if args.target < 1:
+    parser.error("--target must be at least 1.")
+
+data_dir = Path(__file__).resolve().parent / "data" / args.split
 labels = {"1": "rock", "2": "paper", "3": "scissors"}
 
 for label in labels.values():
@@ -15,7 +26,7 @@ recording = False
 last_saved = 0
 session = time.time_ns()
 counts = {name: 0 for name in labels.values()}
-target = 150
+target = args.target
 
 try:
     if not camera.isOpened():
@@ -67,7 +78,7 @@ try:
             (10, height - 15), cv2.FONT_HERSHEY_SIMPLEX,
             0.45, (255, 255, 255), 1
         )
-        cv2.imshow("Collect training images", frame)
+        cv2.imshow(f"Collect {args.split} images", frame)
 
         key = cv2.waitKey(1) & 0xFF
 
