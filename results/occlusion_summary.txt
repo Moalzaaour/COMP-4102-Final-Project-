@@ -1,0 +1,30 @@
+TEST RESULTS — saved model, no retraining
+
+rock: 30 images, 29 hands detected, 29 classified, 21 correct
+paper: 30 images, 30 hands detected, 30 classified, 30 correct
+scissors: 30 images, 13 hands detected, 13 classified, 13 correct
+
+Hand detection rate: 72/90 (80.00%)
+Usable feature rate: 72/90 (80.00%)
+Overall success: 64/90 (71.11%)
+Overall success counts detection/feature failures as unsuccessful.
+
+Accuracy on classified images: 88.89%
+
+Classification report — classified images only:
+              precision    recall  f1-score   support
+
+        rock      1.000     0.724     0.840        29
+       paper      1.000     1.000     1.000        30
+    scissors      0.619     1.000     0.765        13
+
+    accuracy                          0.889        72
+   macro avg      0.873     0.908     0.868        72
+weighted avg      0.931     0.889     0.893        72
+
+Confusion matrix — classified images only:
+Rows = actual; columns = predicted
+Class order: ['rock', 'paper', 'scissors']
+[[21  0  8]
+ [ 0 30  0]
+ [ 0  0 13]]
